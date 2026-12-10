@@ -162,7 +162,7 @@ window.STORY_DATA = {
     sealedHint: "Tap the wax seal to open your letter",
     salutation: "Happy Birthday meri pyaariii baheenn,",
     paragraphs: [
-      "Teri fate bhopu jaisi hasi aur teri ghutne wale dimaag se nikle jokes are one of the most refreshing sounds that i hear on almost daily basis,I hope ku tu aasmaan ki uchaiyon ko chuke tak se usse bhi upar nikal jaye aur tera khudka hospital ho jahan tu gareebon ka free me ilaaj kare aur ameero se karodo rupay lootein aur adha revenue mujhe bheje, and jis bhi bande ko tu pasand kare, tu uspe hath rakhe aur wo tera pati ban jaye,tu hamesha aise hi reh aur khush reh",
+      "Teri fate bhopu jaisi hasi aur teri ghutne wale dimaag se nikle jokes are one of the most refreshing sounds that i hear on almost daily basis,I hope ki tu aasmaan ki uchaiyon ko chuke tak se usse bhi upar nikal jaye aur tera khudka hospital ho jahan tu gareebon ka free me ilaaj kare aur ameero se karodo rupay lootein aur adha revenue mujhe bheje, and jis bhi bande ko tu pasand kare, tu uspe hath rakhe aur wo tera pati ban jaye,tu hamesha aise hi reh aur khush reh",
     ],
     closing: "",
     signature: "Your Majestic,Handsome,Smart,Always correct,Undefeated,Indestrctable Bhai",
