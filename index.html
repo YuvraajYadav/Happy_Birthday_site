@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday — 11 December</title>
+  <meta name="description" content="A scroll-storytelling birthday keepsake celebrating December 11." />
+
+  <!-- Editorial & Handwritten Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-viewport Canvas for subtle floating petals & confetti bursts -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle warm film-grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Ribbon -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Minimal Floating Top Bar -->
+  <header class="topbar" id="topbar">
+    <a href="#hero" class="topbar-brand">
+      <span class="date-pill">11 DEC</span>
+      <span class="brand-name" id="topbar-name">Lipika's Day</span>
+    </a>
+
+    <div class="topbar-actions">
+      <button type="button" class="icon-pill" id="confetti-btn" title="Throw confetti">
+        <span aria-hidden="true">✨</span>
+        <span class="pill-label">Celebrate</span>
+      </button>
+      <button type="button" class="icon-pill icon-only" id="sound-toggle" aria-pressed="false" title="Toggle gentle birthday chimes">
+        <span id="sound-icon" aria-hidden="true">🔇</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Side Chapter Navigation -->
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Story sections">
+    <a href="#hero" class="chapter-dot is-active" data-section="hero" aria-label="Introduction">
+      <span class="dot-tooltip">11 Dec</span>
+    </a>
+    <a href="#story" class="chapter-dot" data-section="story" aria-label="Our Story">
+      <span class="dot-tooltip">Our Story</span>
+    </a>
+    <a href="#gallery" class="chapter-dot" data-section="gallery" aria-label="Memory Gallery">
+      <span class="dot-tooltip">Memories</span>
+    </a>
+    <a href="#eleven" class="chapter-dot" data-section="eleven" aria-label="7 Things">
+      <span class="dot-tooltip">7 Things</span>
+    </a>
+    <a href="#wish" class="chapter-dot" data-section="wish" aria-label="Make a Wish">
+      <span class="dot-tooltip">Make a Wish</span>
+    </a>
+    <a href="#letter" class="chapter-dot" data-section="letter" aria-label="Birthday Letter">
+      <span class="dot-tooltip">The Letter</span>
+    </a>
+  </nav>
+
+  <main>
+    <!-- =========================================================
+         ACT I: HERO & DECEMBER 11 COUNTDOWN / CELEBRATION
+    ========================================================== -->
+    <section id="hero" class="hero section-band">
+      <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal-on-load" id="hero-eyebrow">A Keepsake Story · 11 December</p>
+
+          <h1 class="hero-title reveal-on-load">
+            <span id="hero-headline">Happy Birthday,</span>
+            <em class="sister-name-display" id="hero-sister-name">Lipika</em>
+          </h1>
+
+          <p class="hero-subtitle reveal-on-load" id="hero-subheadline">
+            Every laugh, every late-night talk, every quiet moment that made us who we are — gathered in one place for your day.
+          </p>
+
+          <!-- Smart Dec 11 Countdown / Live Celebration Pill -->
+          <div class="celebration-widget reveal-on-load" id="celebration-widget">
+            <div class="countdown-row" id="countdown-row">
+              <div class="countdown-status" id="countdown-status">Counting down to 11 December</div>
+              <div class="countdown-digits" id="countdown-digits" aria-live="polite">
+                <div class="digit-box"><span id="cd-days">00</span><small>days</small></div>
+                <div class="digit-sep">:</div>
+                <div class="digit-box"><span id="cd-hours">00</span><small>hrs</small></div>
+                <div class="digit-sep">:</div>
+                <div class="digit-box"><span id="cd-mins">00</span><small>min</small></div>
+                <div class="digit-sep">:</div>
+                <div class="digit-box"><span id="cd-secs">00</span><small>sec</small></div>
+              </div>
+              <button type="button" class="btn-soft" id="preview-celebrate-btn">
+                Celebrate Now ✨
+              </button>
+            </div>
+
+            <div class="live-birthday-row is-hidden" id="live-birthday-row">
+              <span class="birthday-badge">🎂 It's December 11 — Your Day!</span>
+              <button type="button" class="btn-soft" id="hero-confetti-btn">
+                Shower Confetti 🎉
+              </button>
+            </div>
+          </div>
+
+          <a href="#story" class="scroll-cue reveal-on-load">
+            <span id="hero-scroll-prompt">Scroll to begin the story</span>
+            <span class="scroll-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <!-- Parallax Hero Photo Stack -->
+        <div class="hero-visual" aria-hidden="true">
+          <figure class="hero-card hero-card--back" data-parallax="-0.08">
+            <img id="hero-img-back" src="assets/photos/lipika-03.jpg" alt="" />
+            <figcaption class="handwritten">11 Dec · Lipika</figcaption>
+          </figure>
+          <figure class="hero-card hero-card--front" data-parallax="0.06">
+            <img id="hero-img-front" src="assets/photos/lipika-01.jpg" alt="" />
+            <figcaption class="handwritten" id="hero-caption">Always shining ✨</figcaption>
+          </figure>
+          <div class="hero-stamp">
+            <span>DEC</span>
+            <strong>11</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT II: STICKY SCROLLYTELLING ("EVERY CHAPTER WITH YOU")
+    ========================================================== -->
+    <section id="story" class="scrolly-section">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <p class="eyebrow">The Story So Far</p>
+          <h2 class="section-title">Scroll through the chapters that shaped us</h2>
+        </div>
+
+        <div class="scrolly-layout">
+          <!-- Left scrolling narrative beats -->
+          <div class="scrolly-beats" id="story-beats">
+            <!-- Populated dynamically from STORY_DATA.chapters -->
+          </div>
+
+          <!-- Right sticky visual stage -->
+          <aside class="scrolly-stage-wrap">
+            <div class="scrolly-stage" id="sticky-stage">
+              <div class="stage-meta-top">
+                <span class="stage-counter" id="stage-counter">01 / 04</span>
+                <span class="stage-year" id="stage-year">Early Days</span>
+              </div>
+
+              <div class="polaroid-stage-frame">
+                <span class="demo-chip" id="stage-demo-chip">Demo Photo</span>
+                <div class="stage-photo-box">
+                  <img id="stage-photo" src="assets/photos/lipika-01.jpg" alt="Story chapter photo" />
+                </div>
+                <p class="stage-caption handwritten" id="stage-caption">Golden afternoons &amp; wildflowers</p>
+              </div>
+
+              <div class="stage-progress-dots" id="stage-dots" aria-hidden="true"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT III: INTERACTIVE POLAROID MEMORY GALLERY
+    ========================================================== -->
+    <section id="gallery" class="gallery-section section-band">
+      <div class="container">
+        <div class="section-intro center" data-reveal>
+          <p class="eyebrow" id="gallery-eyebrow">Frames of Us</p>
+          <h2 class="section-title" id="gallery-title">A few snapshots worth keeping forever</h2>
+          <p class="section-subtitle" id="gallery-subtitle">
+            Demo photos are loaded right now — click any frame to read the memory behind it.
+          </p>
+        </div>
+
+        <div class="polaroid-grid" id="gallery-grid">
+          <!-- Populated dynamically from STORY_DATA.gallery.items -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT IV: 11 THINGS WE LOVE ABOUT YOU (DEC 11 TRIBUTE)
+    ========================================================== -->
+    <section id="eleven" class="eleven-section section-band">
+      <div class="container">
+        <div class="section-intro center" data-reveal>
+          <p class="eyebrow" id="eleven-eyebrow">7 Reasons for December 11</p>
+          <h2 class="section-title" id="eleven-title">Seven little things that make Lipika, Lipika</h2>
+          <p class="section-subtitle" id="eleven-subtitle">
+            Tap any card to collect a little appreciation.
+          </p>
+          <div class="collected-pill" id="collected-pill">
+            <span id="collected-count">0</span> / <span id="collected-total">7</span> moments opened
+          </div>
+        </div>
+
+        <div class="eleven-grid" id="eleven-grid">
+          <!-- Populated dynamically from STORY_DATA.elevenThings.reasons -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT V: INTERACTIVE BIRTHDAY CAKE & CANDLE WISH
+    ========================================================== -->
+    <section id="wish" class="wish-section section-band">
+      <div class="container wish-container" data-reveal>
+        <p class="eyebrow" id="wish-eyebrow">11 December · Make a Wish</p>
+        <h2 class="section-title" id="wish-title">Before you read the final note…</h2>
+        <p class="section-subtitle" id="wish-subtitle">
+          Tap each candle (or press the button below) to blow them out and make your wish.
+        </p>
+
+        <!-- Interactive SVG/CSS Birthday Cake -->
+        <div class="cake-stage" id="cake-stage">
+          <div class="cake-halo" id="cake-halo" aria-hidden="true"></div>
+
+          <div class="candles-row" id="candles-row" role="group" aria-label="Birthday candles">
+            <button type="button" class="candle" data-candle="0" aria-label="Candle 1 — click to blow out">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-rose"></span>
+            </button>
+            <button type="button" class="candle" data-candle="1" aria-label="Candle 2 — click to blow out">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-gold"></span>
+            </button>
+            <button type="button" class="candle candle-tall" data-candle="2" aria-label="Candle 3 — click to blow out">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-cream"></span>
+            </button>
+            <button type="button" class="candle" data-candle="3" aria-label="Candle 4 — click to blow out">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-gold"></span>
+            </button>
+            <button type="button" class="candle" data-candle="4" aria-label="Candle 5 — click to blow out">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-rose"></span>
+            </button>
+          </div>
+
+          <div class="cake-body" aria-hidden="true">
+            <div class="cake-frosting-top">
+              <span class="drip drip-1"></span>
+              <span class="drip drip-2"></span>
+              <span class="drip drip-3"></span>
+              <span class="drip drip-4"></span>
+              <span class="drip drip-5"></span>
+            </div>
+            <div class="cake-tier-top">
+              <span class="cake-tag">11 · DEC</span>
+            </div>
+            <div class="cake-tier-bottom">
+              <span class="cake-sprinkles"></span>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <div class="wish-actions">
+          <button type="button" class="btn-primary" id="blow-candles-btn">
+            Blow Out the Candles ✨
+          </button>
+          <button type="button" class="btn-ghost is-hidden" id="relight-candles-btn">
+            Relight Candles 🕯️
+          </button>
+        </div>
+
+        <div class="wish-granted-card is-hidden" id="wish-granted-card" aria-live="polite">
+          <h3 id="wish-after-title">Wish locked in ✨</h3>
+          <p id="wish-after-text">May every single thing you quietly wished for find its way to you this year.</p>
+          <a href="#letter" class="btn-soft">Read Your Birthday Letter ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT VI: WAX-SEALED PERSONAL BIRTHDAY LETTER
+    ========================================================== -->
+    <section id="letter" class="letter-section section-band">
+      <div class="container letter-wrap" data-reveal>
+        <p class="eyebrow" id="letter-eyebrow">One Last Thing</p>
+
+        <div class="envelope-card" id="envelope-card">
+          <div class="envelope-front" id="envelope-front">
+            <p class="envelope-to handwritten">For <span id="envelope-sister-name">Lipika</span> · 11 December</p>
+            <button type="button" class="wax-seal" id="wax-seal-btn" aria-label="Open birthday letter">
+              <span class="wax-seal-ring"></span>
+              <span class="wax-seal-monogram">11</span>
+            </button>
+            <p class="sealed-hint" id="letter-sealed-hint">Tap the wax seal to open your letter</p>
+          </div>
+
+          <article class="letter-paper is-hidden" id="letter-paper" aria-live="polite">
+            <div class="letter-date-stamp">11 December · Keepsake Edition</div>
+            <h2 class="letter-salutation" id="letter-salutation">Dearest Sister,</h2>
+            <div class="letter-body" id="letter-body">
+              <!-- Populated from STORY_DATA.letter.paragraphs -->
+            </div>
+            <div class="letter-signoff">
+              <p id="letter-closing">With all my love, always,</p>
+              <p class="letter-signature handwritten" id="letter-signature">Your Sibling 💛</p>
+            </div>
+            <p class="letter-ps" id="letter-ps"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Made with love for <strong>11 December</strong> · <span id="footer-sister-name">Lipika</span>'s Birthday</p>
+      <div class="footer-links">
+        <a href="#hero" class="btn-ghost">Replay from Top ↑</a>
+        <button type="button" class="btn-ghost" id="footer-confetti-btn">More Confetti 🎉</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL FOR GALLERY MEMORIES
+  ========================================================== -->
+  <div class="modal-backdrop is-hidden" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-card">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Close photo">&times;</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <span class="lightbox-date" id="lightbox-date"></span>
+        <h3 class="lightbox-caption handwritten" id="lightbox-caption"></h3>
+        <p class="lightbox-note" id="lightbox-note"></p>
+        <div class="lightbox-nav">
+          <button type="button" class="btn-ghost" id="lightbox-prev">← Prev</button>
+          <button type="button" class="btn-ghost" id="lightbox-next">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="story-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
